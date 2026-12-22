@@ -21,5 +21,5 @@ def test_discover_missing_path_raises(tmp_path: Path):
 
 def test_identify_tiff_signature(tmp_path: Path):
     image = tmp_path / "image.tif"
-    image.write_bytes(b"II*\\x00")
+    image.write_bytes(b"II*\x00")
     assert identify_format(image) == "tiff"
