@@ -26,9 +26,9 @@ def identify_format(path: str | Path) -> str:
             header = stream.read(4)
     except OSError:
         return "unreadable"
-    if header in (b"II*\\x00", b"MM\\x00*"):
+    if header in (b"II*\x00", b"MM\x00*"):
         return "tiff"
-    if header in (b"II+\\x00", b"MM\\x00+"):
+    if header in (b"II+\x00", b"MM\x00+"):
         return "bigtiff"
     return {
         ".svs": "svs_extension_hint",
