@@ -15,6 +15,16 @@ input:
 output:
   metadata_json: data/output/metadata.json
 
+marker_harmonization:
+  # Keys are source channel names; values are canonical biomarker names.
+  # Use channel_0, channel_1, etc. only when source names are unavailable.
+  channel_mapping:
+    DAPI: DAPI
+    CD3: CD3
+    CD8: CD8
+    PanCK: PanCK
+  preserve_unmapped_channels: true
+
 privacy:
   allow_proprietary_images_in_repository: false
   preserve_original_images: true
