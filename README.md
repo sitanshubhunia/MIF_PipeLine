@@ -24,11 +24,17 @@ TIFF / BigTIFF, OME-TIFF, whole-slide formats such as SVS and MRXS, and Orion-ge
 
 ## Development stages
 
-- **Level 1 — Foundation:** image discovery, validation, format identification, metadata extraction, JSON output, logging and tests.
+- **Level 1 — Foundation:** image discovery, validation, format identification, metadata extraction, channel-to-marker harmonization, JSON output and tests.
 - **Level 2 — Tissue and cell foundation:** tissue / ROI detection, nuclei and cell segmentation, QC visualization.
 - **Level 3 — Biomarker analysis:** per-cell marker measurements, validated positive / negative classification, cell phenotyping and summaries.
 - **Level 4 — Spatial analysis:** cell distances, neighborhood analysis and spatial distributions.
 - **Level 5 — Production integration:** batch processing, configuration, Benchling / sample metadata integration, reproducible reporting and auditability.
+
+## Channel / marker harmonization
+
+The harmonization module maps source channel labels to canonical biomarker names using an explicit configuration. For example, a source channel named CD3 can map to the canonical marker CD3, regardless of capitalization. If channel names are unavailable, zero-based keys such as channel_0 can be used.
+
+The module reports unmapped channels and duplicate marker assignments. It does not infer marker identity from pixel intensities and does not modify image data. The example mapping in config/example.yaml is illustrative and must be validated against the actual staining panel.
 
 ## Quick start
 
@@ -39,6 +45,7 @@ python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 # Linux/macOS: source .venv/bin/activate
 python -m pip install -e ".[dev]"
+pytest -q
 mif-inspect --input data/sample --output data/output/metadata.json
 ```
 
@@ -48,4 +55,4 @@ Do not commit proprietary CRO/client images, patient data or confidential metada
 
 ## Current status
 
-Level 1 foundation. The initial reader focuses on TIFF metadata; additional image-format adapters and scientific validation will be added incrementally.
+Level 1 foundation includes initial TIFF metadata inspection and a standalone configurable channel-to-marker harmonization function. The harmonization function is not yet wired into the command-line metadata workflow. Additional image-format adapters and scientific validation will be added incrementally.
